@@ -2,135 +2,106 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inscription - WIN'S WARUDO</title>
-
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background: #10131d;
-    color: white;
-    font-family: Arial, sans-serif;
-    padding: 25px 15px;
-}
-
-.container {
-    max-width: 550px;
-    margin: 30px auto;
-    background: #1b2030;
-    padding: 30px;
-    border-radius: 15px;
-    border: 1px solid #554080;
-}
-
-h1 {
-    text-align: center;
-    color: #c18aff;
-    margin-bottom: 12px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #bbb;
-    margin-bottom: 30px;
-}
-
-label {
-    display: block;
-    margin-bottom: 9px;
-    margin-top: 20px;
-    font-weight: bold;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #554080;
-    border-radius: 7px;
-    background: #10131d;
-    color: white;
-    font-size: 15px;
-}
-
-input:focus {
-    outline: 2px solid #a56aff;
-}
-
-button {
-    width: 100%;
-    padding: 16px;
-    margin-top: 30px;
-    border: none;
-    border-radius: 8px;
-    background: #963fff;
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #ad6aff;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    margin-top: 22px;
-    color: #c18aff;
-    text-decoration: none;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription - WIN'S WARUDO</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      background: #080d1c;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px 15px;
+    }
+    form {
+      max-width: 420px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #151e35;
+      border-radius: 15px;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 0;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    button {
+      background: #e5a323;
+      color: #10172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message { margin-top: 15px; }
+  </style>
 </head>
-
 <body>
 
-<div class="container">
+  <h1>WIN'S WARUDO</h1>
+  <h2>Inscription au tournoi Blox Fruits</h2>
 
-<h1>WIN'S WARUDO</h1>
+  <form id="registrationForm">
+    <input id="roblox" placeholder="Pseudo Roblox" maxlength="50" required>
+    <input id="discord" placeholder="Pseudo Discord" maxlength="50" required>
+    <input id="bounty" type="number" placeholder="Bounty (en millions)" min="0" step="any" required>
+    <input id="crew" placeholder="Nom de ta crew" maxlength="50" required>
+    <button id="submitButton" type="submit">S'INSCRIRE</button>
+    <p id="message"></p>
+  </form>
 
-<p class="subtitle">
-Formulaire d'inscription au tournoi Blox Fruits
-</p>
+  <script>
+    const SUPABASE_URL = "https://bqchlweujpnglvupyllp.supabase.co/rest/v1/";
+    const SUPABASE_KEY = "sb_publishable_eeKp6PbmXG9Y2VbD_L0K9Q_K5IU-cvZ";
 
-<form id="registrationForm">
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-<label for="roblox">Pseudo Roblox</label>
-<input id="roblox" name="roblox" required
-placeholder="Ton pseudo Roblox">
+    const form = document.getElementById("registrationForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("submitButton");
 
-<label for="discord">Pseudo Discord</label>
-<input id="discord" name="discord" required
-placeholder="Ton pseudo Discord">
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-<label for="bounty">Bounty (en millions)</label>
-<input id="bounty" name="bounty" type="number"
-min="0" step="any" required placeholder="Exemple : 25">
+      button.disabled = true;
+      message.textContent = "Inscription en cours...";
 
-<label for="crew">Nom de ton crew</label>
-<input id="crew" name="crew" required
-placeholder="Nom de ton crew">
+      const roblox = document.getElementById("roblox").value.trim();
+      const discord = document.getElementById("discord").value.trim();
+      const bounty = Number(document.getElementById("bounty").value);
+      const crew = document.getElementById("crew").value.trim();
 
-<button type="submit">ENVOYER MON INSCRIPTION</button>
+      try {
+        const { data, error } = await supabaseClient.rpc(
+          "register_player",
+          {
+            p_roblox: roblox,
+            p_discord: discord,
+            p_bounty: bounty,
+            p_crew: crew
+          }
+        );
 
-</form>
+        if (error) throw error;
 
-<a href="index.html" class="back">← Retour à l'accueil</a>
+        window.location.href =
+          "confirmation.html?numero=" + encodeURIComponent(data);
 
-</div>
-
-<script>
-document.getElementById("registrationForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-    alert("Le formulaire est prêt ! Le système d'inscription sera connecté à la prochaine étape.");
-});
-</script>
+      } catch (error) {
+        console.error(error);
+        message.textContent = error.message.includes("complet")
+          ? "Désolé, le tournoi est complet !"
+          : "Une erreur est survenue. Réessaie dans quelques instants.";
+        button.disabled = false;
+      }
+    });
+  </script>
 
 </body>
 </html>
