@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription - WIN'S WARUDO</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #10131d;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 550px;
+    margin: 30px auto;
+    background: #1b2030;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #554080;
+}
+
+h1 {
+    text-align: center;
+    color: #c18aff;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #bbb;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #554080;
+    border-radius: 7px;
+    background: #10131d;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #a56aff;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 8px;
+    background: #963fff;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ad6aff;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #c18aff;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>WIN'S WARUDO</h1>
+
+<p class="subtitle">
+Formulaire d'inscription au tournoi Blox Fruits
+</p>
+
+<form id="registrationForm">
+
+<label for="roblox">Pseudo Roblox</label>
+<input id="roblox" name="roblox" required
+placeholder="Ton pseudo Roblox">
+
+<label for="discord">Pseudo Discord</label>
+<input id="discord" name="discord" required
+placeholder="Ton pseudo Discord">
+
+<label for="bounty">Bounty (en millions)</label>
+<input id="bounty" name="bounty" type="number"
+min="0" step="any" required placeholder="Exemple : 25">
+
+<label for="crew">Nom de ton crew</label>
+<input id="crew" name="crew" required
+placeholder="Nom de ton crew">
+
+<button type="submit">ENVOYER MON INSCRIPTION</button>
+
+</form>
+
+<a href="index.html" class="back">← Retour à l'accueil</a>
+
+</div>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Le formulaire est prêt ! Le système d'inscription sera connecté à la prochaine étape.");
+});
+</script>
+
+</body>
+</html>
