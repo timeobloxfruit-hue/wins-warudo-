@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription confirmée - WIN'S WARUDO</title>
+  <style>
+    body {
+      background: #080d1c;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 80px 15px;
+    }
+    .box {
+      max-width: 500px;
+      margin: auto;
+      padding: 35px 20px;
+      background: #151e35;
+      border-radius: 15px;
+    }
+    .number {
+      color: #e5a323;
+      font-size: 45px;
+      font-weight: bold;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 13px 22px;
+      background: #e5a323;
+      color: #10172a;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>WIN'S WARUDO</h1>
+    <h2>INSCRIPTION CONFIRMÉE !</h2>
+    <p>Félicitations ! Tu es officiellement inscrit au tournoi.</p>
+    <p>Ton numéro d'inscription :</p>
+    <div class="number" id="number">--</div>
+    <p>Garde bien ton numéro !</p>
+    <a href="index.html">RETOURNER À L'ACCUEIL</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const number = Number(params.get("numero"));
+
+    if (Number.isInteger(number) && number >= 1 && number <= 40) {
+      document.getElementById("number").textContent = "#" + number;
+    } else {
+      document.getElementById("number").textContent = "Inconnu";
+    }
+  </script>
+</body>
+</html>
